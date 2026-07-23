@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LUMÉ — Portfolio Case Study
 
-## Getting Started
+**Important:** LUMÉ is NOT a separate project — it's a new route added inside
+your existing `nodenet` project, living at `/work/lume`. This keeps everything
+under one deployment, one repo, one Vercel project.
 
-First, run the development server:
+## Where these files go in your existing `nodenet` project
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+nodenet/
+  app/
+    work/
+      lume/
+        page.tsx   ← copy page.tsx from this folder here
+  public/
+    images/
+      lume-pillar-1.png   ← your generated image
+      lume-pillar-2.png   ← your generated image
+      lume-pillar-3.png   ← your generated image
+      lume-hero.png       ← your generated product shot (optional)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Setup steps
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Copy `app/work/lume/page.tsx` (from this folder) into your real
+   `nodenet/app/work/lume/page.tsx` — create the `work/lume` folders if they
+   don't exist yet.
+2. Generate the 3 pillar images using the prompts in `image-prompts.md`
+   (Gemini, or any image generator you have access to).
+3. Drop generated images into `nodenet/public/images/` using the exact
+   filenames referenced in the code (`lume-pillar-1.png`, etc.) — or update
+   the `src` paths in `page.tsx` to match whatever you actually name them.
+4. Run `npm run dev` in `nodenet`, visit `localhost:3000/work/lume` to preview.
+5. Once happy, screenshot the page (desktop width) for your Sanity Portfolio
+   thumbnail, then add it as a second `project` document in Sanity Studio:
+   - Title: LUMÉ
+   - Category: Landing Page (or add a new "E-commerce" category option)
+   - Result Line: "Case study — premium e-commerce product page"
+   - Link: `https://your-live-url.vercel.app/work/lume`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Design system used (different from NodeNet on purpose)
 
-## Learn More
+| Token | Value |
+|---|---|
+| Background | `#F7F3EE` (warm cream) |
+| Surface | `#EBE3D8` (soft beige) |
+| Text | `#2B2620` (warm near-black) |
+| Accent | `#B8935F` (brass/gold) |
+| Headline font | Georgia serif (swap for a real Google Font like Cormorant or Fraunces if you want more polish) |
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This intentionally contrasts NodeNet's dark/lime/mono identity — proves
+range in your portfolio rather than reskinning the same template.
