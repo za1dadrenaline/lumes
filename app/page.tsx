@@ -1,5 +1,6 @@
 "use client";
-
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "framer-motion";
 import { IconShoppingCart } from "@tabler/icons-react";
@@ -40,12 +41,14 @@ function DesktopScrollHero() {
             LUMÉ
           </span>
           <div className="flex items-center gap-4">
-            <button
+
+            <a href="#products"
               className="text-sm font-medium px-5 py-2.5 rounded-full border transition-all hover:bg-black/5"
               style={{ fontFamily: "Georgia, serif", color: "#2C2A29", borderColor: "#2B2620" }}
             >
               Products
-            </button>
+            </a>
+
             <button aria-label="Cart" className="opacity-70 hover:opacity-100 transition-opacity" style={{ color: "#2C2A29" }}>
               <IconShoppingCart size={20} />
             </button>
@@ -119,6 +122,7 @@ function DesktopScrollHero() {
 }
 
 function ScrollHero() {
+  const router = useRouter();
   return (
     <main>
       <div className="hidden md:block">
@@ -130,7 +134,9 @@ function ScrollHero() {
 
       <Lumes />
       <FeaturesSection />
-      <ProductSlider />
+      <section id="products">
+      <ProductSlider onSelect={(product) => router.push(product.href)} />
+        </section>
       <Footer />
     </main>
   );

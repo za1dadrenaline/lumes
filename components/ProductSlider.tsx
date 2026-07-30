@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { DRAG_THRESHOLD, PRODUCTS, TAP_MAX_MOVE, type Product } from "./products";
+import { Link } from "lucide-react";
 
 interface ProductSliderProps {
   /** Called on tap (not drag). Defaults to a console log if omitted. */
@@ -64,9 +65,8 @@ export function ProductSlider({ onSelect }: ProductSliderProps) {
 
   return (
     <div
-      className="relative w-full max-w-full mx-auto  overflow-hidden select-none"
-      style={{ aspectRatio: "16 / 10" }}
-    >
+     className="relative w-full max-w-full mx-auto  overflow-hidden select-none min-h-[560px] md:min-h-0 md:aspect-[16/10]">
+    
       {/* Background crossfade — solid/gradient tint per product */}
       <AnimatePresence initial={false}>
         <motion.div
@@ -84,7 +84,7 @@ export function ProductSlider({ onSelect }: ProductSliderProps) {
 
       <div className="relative h-full flex flex-col md:flex-row items-center justify-between px-8 md:px-14 py-10">
         {/* Text block */}
-        <div className="w-full md:w-2/5 px-8 md:px-14 text-left z-10">
+        <div className="w-full md:w-2/5 text-left padding-left:10 z-10">
           <AnimatePresence mode="wait">
             <motion.div
               key={product.id}
@@ -100,12 +100,14 @@ export function ProductSlider({ onSelect }: ProductSliderProps) {
                 {product.name}
               </h3>
               <p className="text-sm text-stone-500 font-sans mb-5">{product.size}</p>
+
               <button
                 onClick={handleTap}
                 className="text-sm font-sans text-stone-700 border border-stone-400/60 rounded-full px-5 py-2 hover:border-stone-700 hover:bg-white/40 transition-colors"
               >
                 View product
               </button>
+            
             </motion.div>
           </AnimatePresence>
         </div>

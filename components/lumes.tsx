@@ -5,7 +5,7 @@ import { section } from "framer-motion/m";
 
 export default function Lumes() {
   return (
-<section className="relative overflow-hidden h-[388px] bg-[#F7F3EE]">
+<section className="relative overflow-hidden h-[120px] sm:h-[280px] md:h-[388px] bg-[#F7F3EE]">
     <div className="
     h-full w-full bg-[#F7F3EE] flex item-center justify-center">
       <h1 className="text-center text-[90px] sm:text-[160px] md:text-[260px] lg:text-[350px] tracking-wide m-0 p-0"
