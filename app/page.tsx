@@ -9,8 +9,10 @@ import Lumes from "@/components/lumes";
 import { ProductSlider } from "@/components/ProductSlider";
 import Footer from "@/components/Footer";
 import MobileHero from "@/components/MobileHero";
+import { useCart } from "@/lib/CartContext_1";
 
 function DesktopScrollHero() {
+  const { totalItems } = useCart();
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -49,9 +51,18 @@ function DesktopScrollHero() {
               Products
             </a>
 
-            <button aria-label="Cart" className="opacity-70 hover:opacity-100 transition-opacity" style={{ color: "#2C2A29" }}>
+            <Link href="/cart" aria-label="Cart" className=" relative inline-flex opacity-70 hover:opacity-100 transition-opacity" style={{ color: "#2C2A29" }}>
+              
               <IconShoppingCart size={20} />
-            </button>
+               {totalItems > 0 && (
+    <span
+      className="absolute -top-[6px] -right-[6px] w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-medium"
+      style={{ backgroundColor: "#2C2A29", color: "#FBF9F6" }}
+    >
+      {totalItems}
+    </span>
+  )}
+            </Link>
           </div>
         </nav>
 

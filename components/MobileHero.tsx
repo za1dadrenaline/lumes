@@ -1,7 +1,9 @@
 "use client";
-
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { IconShoppingCart } from "@tabler/icons-react";
+import { useCart } from "@/lib/CartContext_1";
+
 
 const fadeUp = {
   hidden: { opacity: 0, y: 16 },
@@ -9,6 +11,7 @@ const fadeUp = {
 };
 
 export default function MobileHero() {
+   const { totalItems } = useCart();
   return (
     <section style={{ backgroundColor: "#F7F3EE" }} className="pb-16">
       {/* Nav — normal flow, not fixed/absolute, so it can never overlap content */}
@@ -27,15 +30,24 @@ export default function MobileHero() {
           LUMÉ
         </span>
         <div className="flex items-center gap-3">
-          <button
+          <a href="#products"
             className="text-xs px-3 py-1.5 rounded-full border"
             style={{ fontFamily: "Georgia, serif", color: "#2C2A29", borderColor: "#2B2620" }}
           >
             Shop
-          </button>
-          <button aria-label="Cart" style={{ color: "#2C2A29" }} className="opacity-70">
-            <IconShoppingCart size={18} />
-          </button>
+          </a>
+          <Link href="/cart"  aria-label="Cart"  style={{ color: "#2C2A29" }} className="relative inline-flex">
+  <IconShoppingCart size={20} />
+
+  {totalItems > 0 && (
+    <span
+      className="absolute -top-[6px] -right-[6px] w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-medium"
+      style={{ backgroundColor: "#2C2A29", color: "#FBF9F6" }}
+    >
+      {totalItems}
+    </span>
+  )}
+</Link>
         </div>
       </nav>
 
