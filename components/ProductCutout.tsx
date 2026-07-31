@@ -82,9 +82,9 @@ export function ProductSlider({ onSelect }: ProductSliderProps) {
 
       <div className="absolute inset-0 bg-gradient-to-t from-black/5 via-transparent to-transparent" />
 
-      <div className="relative h-full flex flex-col md:flex-row items-center justify-between px-8 md:px-14 py-10">
+      <div className="relative h-full pl-20 flex flex-col md:flex-row items-center justify-between px-8 md:px-14 py-10">
         {/* Text block */}
-        <div className="w-full md:w-2/5 text-left z-10">
+        <div className="w-full md:w-2/5 text-left pl-20 z-10">
           <AnimatePresence mode="wait">
             <motion.div
               key={product.id}

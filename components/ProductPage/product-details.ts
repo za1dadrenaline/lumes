@@ -34,12 +34,12 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     slug: "cleanser",
     name: "Luminous Gel-to-Milk Cleanser",
     eyebrow: "Touch-First Skincare",
-    price: 42.0,
+    price: 40.0,
     size: "150ml / 5.1 fl oz",
     badges: ["150ML / 5.1 FL OZ", "HYDRATING", "NON-STRIPPING"],
     description:
       "A weightless ritual that melts on contact. This innovative cleanser starts as a silk-weight gel to lift impurities, then transforms into a nourishing milk when mixed with water. Leaves skin silk-smooth, never tight, and deeply hydrated.",
-    heroImage: "/product1.png",
+    heroImage: "/lume-product-1.png",
     galleryImages: ["/feature-1.png", "/feature-2.png", "/feature-3.jpeg"],
     benefits: [
       {
@@ -87,7 +87,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     badges: ["50ML / 1.7 OZ", "BARRIER REPAIR", "VELVET FINISH"],
     description:
       "Engineered with silk-weight viscosity that vanishes into skin in under 10 seconds, leaving a soft-touch matte-satin finish that lasts. A rich, restorative cream built to reinforce your skin's natural barrier overnight.",
-    heroImage: "/product2.png",
+    heroImage: "/lume-product-2.png",
     galleryImages: ["/feature-1.png", "/feature-2.png", "/feature-3.jpeg"],
     benefits: [
       { icon: "droplet", title: "Zero Residue", text: "Non-greasy, never heavy" },
@@ -128,7 +128,7 @@ export const PRODUCT_DETAILS: Record<string, ProductDetail> = {
     badges: ["60ML / 2.0 FL OZ", "BROAD SPECTRUM", "NO WHITE CAST"],
     description:
       "A broad-spectrum SPF 50+ that vanishes into skin in under 10 seconds — no white cast, no pilling, just protection. Engineered with silk-weight texture technology to mimic the skin's natural barrier for all-day resilience.",
-    heroImage: "/product3.png",
+    heroImage: "/lume-product-3.png",
     galleryImages: ["/feature-1.png", "/feature-2.png", "/feature-3.jpeg"],
     benefits: [
       { icon: "sparkle", title: "Zero Weight", text: "Feels like nothing once absorbed" },

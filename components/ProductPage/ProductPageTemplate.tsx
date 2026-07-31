@@ -11,6 +11,7 @@ import {
 } from "@tabler/icons-react";
 import type { ProductDetail } from "./product-details";
 import { ProductAccordion } from "./ProductAccordion";
+import { useCart } from "@/lib/CartContext_1";
 
 const ICONS = {
   sparkle: IconSparkles,
@@ -20,8 +21,16 @@ const ICONS = {
 
 export function ProductPageTemplate({ product }: { product: ProductDetail }) {
   const [added, setAdded] = useState(false);
+  const { addItem, totalItems } = useCart();
 
   const handleAddToBag = () => {
+    addItem({
+      id: product.slug,
+      name: product.name,
+      price: product.price,
+      image: product.heroImage,
+      size: product.size,
+    });
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1800);
   };
@@ -48,9 +57,22 @@ export function ProductPageTemplate({ product }: { product: ProductDetail }) {
           >
             LUMÉ
           </Link>
-          <button aria-label="Cart" style={{ color: "#2C2A29" }} className="opacity-70 hover:opacity-100 transition-opacity">
+          <Link
+            href="/cart"
+            aria-label="Cart"
+            style={{ color: "#2C2A29" }}
+            className="relative opacity-70 hover:opacity-100 transition-opacity"
+          >
             <IconShoppingCart size={20} />
-          </button>
+            {totalItems > 0 && (
+              <span
+                className="absolute -top-2 -right-2 w-4 h-4 rounded-full text-[10px] flex items-center justify-center"
+                style={{ backgroundColor: "#2C2A29", color: "#FBF9F6" }}
+              >
+                {totalItems}
+              </span>
+            )}
+          </Link>
         </div>
       </header>
 
@@ -68,6 +90,7 @@ export function ProductPageTemplate({ product }: { product: ProductDetail }) {
               fill
               priority
               className="object-contain p-10"
+              sizes="(max-width: 1024px) 100vw, 50vw"
             />
           </div>
           <div className="grid grid-cols-3 gap-3">
@@ -77,7 +100,7 @@ export function ProductPageTemplate({ product }: { product: ProductDetail }) {
                 className="relative aspect-square rounded-xl overflow-hidden"
                 style={{ backgroundColor: "#F1EDE8" }}
               >
-                <Image src={src} alt="" fill className="object-cover" />
+                <Image src={src} alt="" fill className="object-cover" sizes="(max-width: 768px) 33vw, 200px" />
               </div>
             ))}
           </div>
@@ -172,6 +195,7 @@ export function ProductPageTemplate({ product }: { product: ProductDetail }) {
           alt=""
           fill
           className="object-cover"
+          sizes="(max-width: 1024px) 100vw, 50vw"
         />
         <div className="absolute inset-0 bg-black/20 flex items-center justify-center text-center px-6">
           <div className="max-w-2xl space-y-3">
